@@ -1,1170 +1,219 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ibrahim Guliyev - IT Project Engineer & Support Specialist</title>
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%236366f1'/%3E%3Ctext x='50' y='65' font-size='70' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'%3EIG%3C/text%3E%3C/svg%3E">
-
-    <style>
-        /* --- Animations & Transitions --- */
-
-        /* 1. Global Smooth Scroll */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* 2. Keyframes */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-
-        @keyframes pulse-glow {
-
-            0%,
-            100% {
-                box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
-            }
-
-            50% {
-                box-shadow: 0 0 40px rgba(236, 72, 153, 0.6);
-            }
-        }
-
-        /* 3. Scroll Reveal Classes */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Staggered delays for child elements (like grid items) */
-        .stagger-1 {
-            transition-delay: 100ms;
-        }
-
-        .stagger-2 {
-            transition-delay: 200ms;
-        }
-
-        .stagger-3 {
-            transition-delay: 300ms;
-        }
-
-        .stagger-4 {
-            transition-delay: 400ms;
-        }
-
-        /* Base Styles */
-        :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --primary-light: #818cf8;
-            --accent: #ec4899;
-            --dark: #0f172a;
-            --gray: #64748b;
-            --light: #f8fafc;
-            --white: #ffffff;
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --card-border: rgba(99, 102, 241, 0.2);
-            --nav-bg: rgba(15, 23, 42, 0.8);
-        }
-
-        [data-theme="light"] {
-            --bg-primary: #f8fafc;
-            --bg-secondary: #ffffff;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --card-bg: rgba(255, 255, 255, 0.8);
-            --card-border: rgba(99, 102, 241, 0.2);
-            --section-bg: #f1f5f9;
-            --nav-bg: rgba(255, 255, 255, 0.9);
-        }
-
-        [data-theme="dark"] {
-            --bg-primary: #0f172a;
-            --bg-secondary: #1e293b;
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.75);
-            --card-bg: rgba(30, 41, 59, 0.7);
-            --card-border: rgba(99, 102, 241, 0.3);
-            --section-bg: rgba(15, 23, 42, 0.5);
-            --nav-bg: rgba(15, 23, 42, 0.9);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Outfit', 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        /* Background Effects */
-        body::before,
-        body::after {
-            content: '';
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.15), transparent 70%);
-            border-radius: 50%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        body::before {
-            top: -100px;
-            left: -100px;
-        }
-
-        body::after {
-            bottom: -100px;
-            right: -100px;
-            background: radial-gradient(circle, rgba(236, 72, 153, 0.15), transparent 70%);
-        }
-
-        /* Typography */
-        h1,
-        h2,
-        h3,
-        h4 {
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-
-        p {
-            color: var(--text-secondary);
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            background: linear-gradient(to right, var(--white), var(--primary-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            /* Animation for title */
-            transform: scale(0.9);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-
-        .section-title.active {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        [data-theme="light"] .section-title {
-            background: linear-gradient(to right, var(--primary-dark), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Navigation */
-        nav {
-            position: sticky;
-            top: 20px;
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            background: var(--nav-bg);
-            backdrop-filter: blur(16px);
-            border-radius: 50px;
-            padding: 0.8rem 2rem;
-            border: 1px solid var(--card-border);
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s, background 0.3s;
-        }
-
-        /* Nav hover effect */
-        nav:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .nav-brand-logo {
-            height: 50px;
-            width: auto;
-            border-radius: 8px;
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .nav-brand-logo:hover {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-secondary);
-            font-weight: 500;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: var(--primary);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-
-        .mobile-menu-btn:active {
-            transform: scale(0.9);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 90vh;
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-            gap: 4rem;
-        }
-
-        .hero-content {
-            /* Initial load animation */
-            animation: fadeInUp 1s ease-out forwards;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(135deg, var(--primary-light), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-        }
-
-        .hero-image-wrapper {
-            position: relative;
-            animation: float 6s ease-in-out infinite;
-            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.2));
-            transition: transform 0.3s;
-        }
-
-        .hero-image-wrapper:hover {
-            transform: scale(1.02);
-        }
-
-        .hero-blob {
-            position: absolute;
-            inset: -20px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            filter: blur(40px);
-            opacity: 0.4;
-            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-            z-index: -1;
-            animation: rotateBlob 20s infinite linear;
-        }
-
-        @keyframes rotateBlob {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .hero-img {
-            width: 100%;
-            max-width: 400px;
-            aspect-ratio: 1;
-            object-fit: cover;
-            border-radius: 30px;
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            display: block;
-            margin: 0 auto;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            /* Bouncy */
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.5);
-        }
-
-        .btn-primary:active {
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            border: 2px solid var(--primary);
-            color: var(--text-primary);
-            background: transparent;
-        }
-
-        .btn-outline:hover {
-            background: rgba(99, 102, 241, 0.1);
-            transform: translateY(-5px) scale(1.05);
-        }
-
-        /* Generic Section */
-        section {
-            padding: 6rem 2rem;
-        }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .skill-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 2rem;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            backdrop-filter: blur(10px);
-
-            /* Add reveal class for JS */
-        }
-
-        .skill-card:hover {
-            transform: translateY(-15px) scale(1.02);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
-            border-color: var(--primary);
-        }
-
-        .skill-icon {
-            color: var(--primary-light);
-            margin-bottom: 1rem;
-            transition: transform 0.3s;
-        }
-
-        .skill-card:hover .skill-icon {
-            transform: rotate(10deg) scale(1.1);
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2.5rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-            group: project-card;
-        }
-
-        .project-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 30px 60px rgba(99, 102, 241, 0.2);
-        }
-
-        .project-img-wrapper {
-            height: 240px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .project-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s ease;
-        }
-
-        .project-card:hover .project-img {
-            transform: scale(1.15);
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .tags {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .tag {
-            font-size: 0.75rem;
-            padding: 0.3rem 0.8rem;
-            background: rgba(99, 102, 241, 0.1);
-            color: var(--primary-light);
-            border-radius: 20px;
-            font-weight: 600;
-            transition: background 0.3s;
-
-            [data-theme="light"] & {
-                background: rgba(99, 102, 241, 0.1);
-                color: var(--primary-dark);
-            }
-        }
-
-        .tag:hover {
-            background: rgba(99, 102, 241, 0.2);
-        }
-
-        /* Philosophy / Gallery Section */
-        .philosophy-section {
-            background: var(--section-bg);
-            border-radius: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-            overflow: hidden;
-            transition: transform 0.5s;
-        }
-
-        .philosophy-section:hover {
-            transform: scale(1.01);
-        }
-
-        .philosophy-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-        }
-
-        .philosophy-content {
-            padding: 4rem;
-        }
-
-        .philosophy-text {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-        }
-
-        .philosophy-img {
-            width: 100%;
-            height: 100%;
-            min-height: 400px;
-            object-fit: cover;
-            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
-            transition: clip-path 0.5s;
-        }
-
-        .philosophy-section:hover .philosophy-img {
-            /* subtle effect on hover */
-            clip-path: polygon(5% 0, 100% 0, 100% 100%, 0% 100%);
-        }
-
-        /* Career Path & Education */
-        .career-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 4rem;
-        }
-
-        .career-section-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            color: var(--primary-light);
-
-            [data-theme="light"] & {
-                color: var(--primary-dark);
-            }
-        }
-
-        .career-section-header i {
-            transition: transform 0.5s ease;
-        }
-
-        .career-section-header:hover i {
-            transform: rotateY(180deg);
-        }
-
-        .timeline {
-            position: relative;
-            padding-left: 2rem;
-            border-left: 2px solid var(--card-border);
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 3rem;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -2.6rem;
-            top: 0.3rem;
-            width: 1.2rem;
-            height: 1.2rem;
-            background: var(--bg-primary);
-            border: 3px solid var(--primary);
-            border-radius: 50%;
-            transition: background 0.3s, transform 0.3s;
-        }
-
-        .timeline-item:hover::before {
-            background: var(--primary);
-            transform: scale(1.2);
-        }
-
-        .timeline-date {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-role {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 0.25rem;
-            color: var(--text-primary);
-        }
-
-        .timeline-company {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-            font-weight: 500;
-        }
-
-        .timeline-desc {
-            font-size: 1rem;
-            line-height: 1.7;
-            color: var(--text-secondary);
-        }
-
-        .timeline-desc ul {
-            padding-left: 1.2rem;
-            margin-top: 0.5rem;
-        }
-
-        .timeline-desc li {
-            margin-bottom: 0.4rem;
-        }
-
-        /* Education Cards */
-        .education-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .edu-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 2rem;
-            border-radius: 15px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s ease;
-        }
-
-        .edu-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-8px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .edu-card::top {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-        }
-
-        .edu-degree {
-            color: var(--primary-light);
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-
-            [data-theme="light"] & {
-                color: var(--primary-dark);
-            }
-        }
-
-        /* Contact Section */
-        .contact-container {
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .social-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-primary);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .social-btn:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-8px) scale(1.1);
-        }
-
-        /* Mobile Optimization */
-        @media (max-width: 768px) {
-            nav {
-                top: 10px;
-                padding: 0.8rem 1.5rem;
-                width: 95%;
-            }
-
-            .nav-right {
-                flex-direction: row-reverse;
-                gap: 1rem;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .nav-links {
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: var(--nav-bg);
-                flex-direction: column;
-                padding: 2rem;
-                gap: 1.5rem;
-                align-items: center;
-                border-radius: 20px;
-                margin-top: 10px;
-                border: 1px solid var(--card-border);
-                transform: translateY(-20px);
-                opacity: 0;
-                pointer-events: none;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            }
-
-            .nav-links.active {
-                transform: translateY(0);
-                opacity: 1;
-                pointer-events: all;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-                padding-top: 4rem;
-                gap: 3rem;
-            }
-
-            .hero h1 {
-                font-size: 3rem;
-            }
-
-            .hero-image-wrapper {
-                grid-row: 1;
-                width: 80%;
-                max-width: 300px;
-                margin: 0 auto;
-            }
-
-            .philosophy-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .philosophy-img {
-                clip-path: none;
-                height: 300px;
-                border-radius: 20px;
-                margin-bottom: 2rem;
-            }
-
-            .philosophy-content {
-                padding: 2rem 1rem;
-            }
-
-            .career-container {
-                gap: 3rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            section {
-                padding: 4rem 1.5rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ibrahim Guliyev — Engineer</title>
+  <meta name="description" content="Ibrahim Guliyev, Head Engineer at Distechsol (Baku). I build software, systems and the hardware in between.">
+  <meta property="og:title" content="Ibrahim Guliyev — Engineer">
+  <meta property="og:description" content="Software, systems and the hardware in between.">
+  <meta property="og:image" content="https://guliyev.cloud/assets/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#05080a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/board.glb" as="fetch" crossorigin>
 </head>
-
 <body>
-
-    <!-- Nav -->
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Home"><span class="brand-mark">IG</span><span class="brand-name">Ibrahim Guliyev</span></a>
     <nav>
-        <a href="#" class="nav-brand">
-            <img src="./assets/logo.png" alt="IG Logo" class="nav-brand-logo">
-        </a>
-
-        <div class="nav-right">
-            <div class="theme-toggle" onclick="toggleTheme()" style="cursor: pointer; padding: 0.5rem;"
-                title="Switch Theme">
-                <i data-feather="moon"></i>
-            </div>
-
-            <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Menu">
-                <i data-feather="menu"></i>
-            </button>
-
-            <ul class="nav-links">
-                <li><a href="#about" onclick="toggleMenu()">About</a></li>
-                <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-                <li><a href="#experience" onclick="toggleMenu()">Career</a></li>
-                <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-            </ul>
-        </div>
+      <a href="#work">Work</a>
+      <a href="#lab">Lab</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="nav-cta">Contact</a>
     </nav>
+  </header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Driving Technical <br><span>Excellence</span></h1>
-            <p class="hero-subtitle">
-                Ibrahim Guliyev - IT Project Engineer & Support Specialist.<br>
-                Resolve complex technical issues, drive B2B solutions, and ensure SLA compliance with a client-centric
-                mindset.
-            </p>
-            <div
-                style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; /* centering for mobile default */">
-                <a href="#projects" class="btn btn-primary">
-                    View Projects <i data-feather="arrow-right" size="16"></i>
-                </a>
-                <a href="#contact" class="btn btn-outline">
-                    Contact Me
-                </a>
-            </div>
+  <section class="hero" id="top">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Head Engineer · Distechsol · Baku</p>
+      <h1>I build software, systems <em>and the hardware in between.</em></h1>
+      <p class="lead">Products that run real buildings: who came in, when, through which door, and what that means for payroll, the canteen and the front desk. After hours I write firmware, self-host servers and teach smart glasses new tricks.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See the work</a>
+        <a class="btn" href="https://github.com/ighouliyev" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <p class="hero-note mono">↳ the board was modeled in Blender, by script · signals run live in your browser</p>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-head">
+      <span class="num mono">01</span><h2>What I do</h2>
+    </div>
+    <div class="pillars">
+      <article class="pillar reveal">
+        <h3>Software</h3>
+        <p>Product engineering end to end: data model, services, desktop and web clients, installers, releases.</p>
+        <ul class="tags"><li>Go</li><li>Node.js</li><li>TypeScript</li><li>Python</li><li>PowerShell</li><li>SQL</li></ul>
+      </article>
+      <article class="pillar reveal">
+        <h3>Systems</h3>
+        <p>Servers that keep working at 3 a.m.: deployments on customer sites, monitoring, incident response, SLAs.</p>
+        <ul class="tags"><li>Linux / Windows Server</li><li>Docker</li><li>Cloudflare</li><li>Azure</li><li>Grafana / ELK</li><li>Jira</li></ul>
+      </article>
+      <article class="pillar reveal">
+        <h3>Hardware</h3>
+        <p>Biometric terminals, turnstiles, microcontrollers: the part where software meets a door, a screen or a car.</p>
+        <ul class="tags"><li>Suprema BioStar / G-SDK</li><li>ESP32 / ESP8266</li><li>Raspberry Pi</li><li>Embedded C++</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="section-head">
+      <span class="num mono">02</span><h2>Products I build</h2>
+      <p class="section-sub">A product line on top of Suprema BioStar X, used by enterprise clients in Azerbaijan. The source is private, so here is what each one does.</p>
+    </div>
+    <div class="products">
+      <article class="product reveal">
+        <span class="mono kicker">time &amp; attendance</span>
+        <h3>AttendX</h3>
+        <p>Turns door events into worked hours for companies whose shift schedules never fit a template. Night shifts, rotations, exceptions, reports for HR.</p>
+      </article>
+      <article class="product reveal">
+        <span class="mono kicker">canteen</span>
+        <h3>MealX</h3>
+        <p>Meal accounting off the same badge or face that opens the door: who ate, when, and on which allowance.</p>
+      </article>
+      <article class="product reveal">
+        <span class="mono kicker">front desk</span>
+        <h3>VisitorX</h3>
+        <p>Visitors and temporary passes: registration, access windows, and a record of who was in the building.</p>
+      </article>
+      <article class="product reveal">
+        <span class="mono kicker">platform</span>
+        <h3>BiostarX</h3>
+        <p>A cloud access-control platform on the official Suprema G-SDK, built so the other products plug into it as modules.</p>
+      </article>
+      <article class="product reveal">
+        <span class="mono kicker">hardware</span>
+        <h3>Q-Gate</h3>
+        <p>A biometric turnstile controller: a Raspberry Pi 5 and a face terminal deciding who gets through.</p>
+      </article>
+    </div>
+
+    <div class="sub-head reveal"><h3>Websites</h3></div>
+    <div class="webs">
+      <a class="web reveal" href="https://distechsol.com" target="_blank" rel="noopener">
+        <img src="/assets/web-distechsol.jpg" alt="distechsol.com home page" loading="lazy" width="1200" height="750">
+        <div><h4>distechsol.com <span>↗</span></h4><p>Company site: security, automation and access-control solutions. Three languages.</p></div>
+      </a>
+      <div class="web reveal">
+        <img src="/assets/web-figure.jpg" alt="Figure Boutique home page with a 3D figurine" loading="lazy" width="1200" height="750">
+        <div><h4>Figure Boutique</h4><p>A 3D-scan figurine studio in Baku: an interactive 3D hero, ordering flow, three languages.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lab">
+    <div class="section-head">
+      <span class="num mono">03</span><h2>Lab</h2>
+      <p class="section-sub">Things I build for myself. Open source.</p>
+    </div>
+    <div class="lab">
+      <a class="lab-card wide reveal" href="https://github.com/ighouliyev/rayneo-nav" target="_blank" rel="noopener">
+        <img src="/assets/nav-map.jpg" alt="Map of Baku with hundreds of speed cameras" loading="lazy" width="1280" height="760">
+        <div class="lab-text">
+          <span class="mono kicker">TypeScript · Python · OSRM</span>
+          <h3>rayneo-nav</h3>
+          <p>Turn-by-turn navigation with speed-camera warnings for smart glasses. Self-hosted routing on OpenStreetMap, average-speed sections, turn lanes. It keeps warning without internet.</p>
         </div>
-        <div class="hero-image-wrapper">
-            <div class="hero-blob"></div>
-            <img src="./assets/profile.png" alt="Ibrahim Guliyev" class="hero-img">
+      </a>
+      <a class="lab-card reveal" href="https://github.com/ighouliyev/desk-oled" target="_blank" rel="noopener">
+        <video src="/assets/desk-oled.mp4" autoplay muted loop playsinline preload="none" aria-label="OLED eyes reacting to the agent's activity"></video>
+        <div class="lab-text">
+          <span class="mono kicker">ESP8266 · C++ · Claude Code hooks</span>
+          <h3>desk-oled</h3>
+          <p>Animated eyes on my desk that show what my AI agent is doing right now.</p>
         </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="about">
-        <h2 class="section-title reveal">Technical Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-card reveal stagger-1">
-                <div class="skill-icon"><i data-feather="monitor" width="48" height="48"></i></div>
-                <h3>Technical Support</h3>
-                <p>Incident Management, SLA Compliance, B2B Support, Browser Logs & Debugging.</p>
-            </div>
-            <div class="skill-card reveal stagger-2">
-                <div class="skill-icon"><i data-feather="tool" width="48" height="48"></i></div>
-                <h3>Tools & Monitoring</h3>
-                <p>Jira, Confluence, Kibana (ELK), Grafana, Cloudflare.</p>
-            </div>
-            <div class="skill-card reveal stagger-3">
-                <div class="skill-icon"><i data-feather="server" width="48" height="48"></i></div>
-                <h3>Cloud Infrastructure</h3>
-                <p>Azure, AWS, Linux/Windows Servers, Virtualization.</p>
-            </div>
-            <div class="skill-card reveal stagger-4">
-                <div class="skill-icon"><i data-feather="users" width="48" height="48"></i></div>
-                <h3>Communication</h3>
-                <p>Client-Centric Problem Solving, English (B2+), Russian/Ukrainian Fluency.</p>
-            </div>
+      </a>
+      <a class="lab-card reveal" href="https://github.com/ighouliyev/vocal-range" target="_blank" rel="noopener">
+        <pre class="term mono" aria-label="Example output"><span class="p">$</span> ./vocal_range.py song.ogg
+Working range: A2–E4 (19 semitones)
+Sounds like: <b>baritone</b>
+Intonation: 89% of notes within ±25 cents</pre>
+        <div class="lab-text">
+          <span class="mono kicker">Python · Praat</span>
+          <h3>vocal-range</h3>
+          <p>Send it a song you sang. It tells you your range, voice type and how in tune you were.</p>
         </div>
-    </section>
+      </a>
+    </div>
+  </section>
 
-    <!-- Philosophy Integration -->
-    <section class="philosophy-section reveal">
-        <div class="philosophy-grid">
-            <div class="philosophy-content">
-                <h2>Resolving & Ensuring Stability</h2>
-                <br>
-                <p class="philosophy-text">
-                    "Effective technical support is the bridge between complex systems and user success."
-                </p>
-                <p class="philosophy-text">
-                    I believe in proactively identifying root causes rather than just fixing symptoms. Using tools like
-                    <strong>Grafana</strong> and <strong>ELK</strong>, I analyze logs to ensure system stability.
-                    Whether it's a critical incident or routine maintenance, I am the <strong>first line of
-                        defense</strong>, ensuring compliance with SLAs and maintaining trust with B2B clients.
-                </p>
-            </div>
-            <img src="./assets/project2.png" alt="Tech Abstract" class="philosophy-img">
+  <section class="section" id="experience">
+    <div class="section-head">
+      <span class="num mono">04</span><h2>Experience</h2>
+    </div>
+    <div class="timeline">
+      <article class="job reveal">
+        <div class="when mono">Jan 2026 — now</div>
+        <div>
+          <h3>Head Engineer <span>· Distechsol LLC, Baku</span></h3>
+          <ul>
+            <li>Lead engineering of the company's software line for time &amp; attendance, access control and biometrics.</li>
+            <li>Architecture, development and releases; installations and upgrades on customer servers.</li>
+            <li>Still on the support line for enterprise clients: most fixes start as a call from a real site.</li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects">
-        <h2 class="section-title reveal">Featured Projects</h2>
-        <div class="projects-grid">
-            <!-- Project 1 -->
-            <div class="project-card reveal stagger-1">
-                <div class="project-img-wrapper">
-                    <img src="./assets/project1.png" alt="Biometric System" class="project-img">
-                </div>
-                <div class="project-content">
-                    <h3>Suprema Biometric Security</h3>
-                    <p>Deployed high-security biometric access control systems. Validated categorization of technical
-                        issues and ensured hardware-software integration.</p>
-                    <div class="tags">
-                        <span class="tag">Security</span>
-                        <span class="tag">Incident Mgmt</span>
-                        <span class="tag">Suprema</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="project-card reveal stagger-2">
-                <div class="project-img-wrapper">
-                    <img src="./assets/project2.png" alt="Cloud Infrastructure" class="project-img">
-                </div>
-                <div class="project-content">
-                    <h3>Enterprise Infrastructure</h3>
-                    <p>Managing server incidents and ensuring stability. Proactively engaging with DevOps teams during
-                        high-priority system alerts.</p>
-                    <div class="tags">
-                        <span class="tag">Azure</span>
-                        <span class="tag">Monitoring</span>
-                        <span class="tag">SLAs</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="project-card reveal stagger-3">
-                <div class="project-img-wrapper">
-                    <img src="./assets/project3.png" alt="ERP Dashboard" class="project-img">
-                </div>
-                <div class="project-content">
-                    <h3>Business Process Optimization</h3>
-                    <p>Analyzing technical issues in CRM/ERP systems like Salesforce. Utilizing Jira for task tracking
-                        and driving independent resolutions.</p>
-                    <div class="tags">
-                        <span class="tag">Jira</span>
-                        <span class="tag">ERP</span>
-                        <span class="tag">Support</span>
-                    </div>
-                </div>
-            </div>
+      </article>
+      <article class="job reveal">
+        <div class="when mono">Dec 2024 — Dec 2025</div>
+        <div>
+          <h3>IT Project Engineer <span>· Distechsol LLC, Baku</span></h3>
+          <ul>
+            <li>Reproduced, analyzed and resolved technical issues independently.</li>
+            <li>Created and managed incident tickets in Jira and kept to SLAs.</li>
+            <li>Worked with DevOps and QA on root-cause analysis; monitored stability and escalated high-priority incidents.</li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Experience & Education -->
-    <section id="experience">
-        <h2 class="section-title reveal">Career & Education</h2>
-        <div class="career-container">
-
-            <!-- Experience Column -->
-            <div class="reveal stagger-1">
-                <div class="career-section-header">
-                    <i data-feather="briefcase" size="24"></i>
-                    <h3>Work Experience</h3>
-                </div>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-date">Dec 2024 – Present</div>
-                        <div class="timeline-role">IT Project Engineer</div>
-                        <div class="timeline-company">Distechsol LLC, Baku</div>
-                        <div class="timeline-desc">
-                            <ul>
-                                <li>Reproducing, analyzing, and resolving technical issues independently.</li>
-                                <li>Creating and managing business incident tickets in Jira, ensuring SLA compliance.
-                                </li>
-                                <li>Collaborating with internal teams (DevOps, QA) to drive root cause analysis.</li>
-                                <li>Monitoring system stability and escalating high-priority incidents.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">Jun 2021 – Aug 2022</div>
-                        <div class="timeline-role">IT Support Specialist</div>
-                        <div class="timeline-company">Distechsol LLC, Baku</div>
-                        <div class="timeline-desc">
-                            <ul>
-                                <li>First line of technical defense for B2B clients (Lukoil, LV Logistics).</li>
-                                <li>Handled emergency incidents and shifts, including nights.</li>
-                                <li>Identified bugs using browser developer tools and logs (404, 500 errors).</li>
-                                <li>Provided direct client support and user training.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Education Column -->
-            <div class="reveal stagger-2">
-                <div class="career-section-header">
-                    <i data-feather="book-open" size="24"></i>
-                    <h3>Education</h3>
-                </div>
-                <div class="education-grid" style="grid-template-columns: 1fr; gap: 1.5rem;">
-                    <div class="edu-card">
-                        <div class="edu-degree">PhD (Ongoing) - EQF Level 8</div>
-                        <h3>Management Information Systems</h3>
-                        <p style="opacity: 0.8">Bahçeşehir University</p>
-                        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.6;">2024 - Present</p>
-                    </div>
-                    <div class="edu-card">
-                        <div class="edu-degree">Master's Degree - EQF Level 7</div>
-                        <h3>Data Science</h3>
-                        <p style="opacity: 0.8">Vistula University, Warsaw</p>
-                        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.6;">2022 - 2024</p>
-                    </div>
-                    <div class="edu-card">
-                        <div class="edu-degree">Bachelor's Degree - EQF Level 6</div>
-                        <h3>Computer Science</h3>
-                        <p style="opacity: 0.8">Academy of Public Administration</p>
-                        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.6;">2018 - 2022</p>
-                    </div>
-                </div>
-            </div>
-
+      </article>
+      <article class="job reveal">
+        <div class="when mono">Jun 2021 — Aug 2022</div>
+        <div>
+          <h3>IT Support Specialist <span>· Distechsol LLC, Baku</span></h3>
+          <ul>
+            <li>First line of technical support for B2B clients (Lukoil, LV Logistics), including night shifts and emergencies.</li>
+            <li>Found bugs through browser developer tools and server logs; trained users.</li>
+          </ul>
         </div>
-    </section>
+      </article>
+    </div>
 
-    <!-- Contact -->
-    <section id="contact" style="background: var(--card-bg);">
-        <div class="contact-container reveal">
-            <h2 class="section-title" style="margin-bottom: 1rem;">Let's Work Together</h2>
-            <p>Ready to upgrade your infrastructure or need expert consultation?</p>
+    <div class="sub-head reveal"><h3>Education</h3></div>
+    <div class="edu">
+      <article class="reveal"><span class="mono when">2024 — now</span><h4>PhD, Management Information Systems</h4><p>Bahçeşehir University</p></article>
+      <article class="reveal"><span class="mono when">2022 — 2024</span><h4>MSc, Data Science</h4><p>Vistula University, Warsaw</p></article>
+      <article class="reveal"><span class="mono when">2018 — 2022</span><h4>BSc, Computer Science</h4><p>Academy of Public Administration</p></article>
+    </div>
+  </section>
 
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/ibrahim-guliyev/" target="_blank" class="social-btn"
-                    title="LinkedIn"><i data-feather="linkedin"></i></a>
-                <a href="mailto:ibrahim_guliyev@outlook.com" class="social-btn" title="Email"><i
-                        data-feather="mail"></i></a>
-                <a href="https://wa.me/994552884303" target="_blank" class="social-btn" title="WhatsApp"><i
-                        data-feather="message-circle"></i></a>
-                <a href="tel:+994552884303" class="social-btn" title="Phone"><i data-feather="phone"></i></a>
-                <a href="https://www.instagram.com/_i.ghouliyevv_/" target="_blank" class="social-btn"
-                    title="Instagram"><i data-feather="instagram"></i></a>
-            </div>
+  <section class="section contact" id="contact">
+    <div class="section-head">
+      <span class="num mono">05</span><h2>Let's talk</h2>
+      <p class="section-sub">Projects, roles, or a weird hardware idea. I answer.</p>
+    </div>
+    <div class="links">
+      <a href="mailto:ibrahim_guliyev@outlook.com" class="link"><span class="mono">email</span>ibrahim_guliyev@outlook.com</a>
+      <a href="https://www.linkedin.com/in/ibrahim-guliyev/" target="_blank" rel="noopener" class="link"><span class="mono">linkedin</span>ibrahim-guliyev ↗</a>
+      <a href="https://github.com/ighouliyev" target="_blank" rel="noopener" class="link"><span class="mono">github</span>ighouliyev ↗</a>
+      <a href="https://wa.me/994552884303" target="_blank" rel="noopener" class="link"><span class="mono">whatsapp</span>+994 55 288 43 03 ↗</a>
+      <a href="https://www.instagram.com/_i.ghouliyevv_/" target="_blank" rel="noopener" class="link"><span class="mono">instagram</span>_i.ghouliyevv_ ↗</a>
+      <a href="https://drive.google.com/uc?export=download&amp;id=1m23dgRRRs67mj2okRMIEerujGBJ5Waqn" class="link"><span class="mono">cv</span>Download PDF ↓</a>
+    </div>
+  </section>
 
-            <div style="margin-top: 3rem;">
-                <a href="https://drive.google.com/uc?export=download&id=1m23dgRRRs67mj2okRMIEerujGBJ5Waqn"
-                    class="btn btn-outline">
-                    <i data-feather="download" style="margin-right: 0.5rem"></i> Download CV
-                </a>
-            </div>
-        </div>
-    </section>
+  <footer class="foot mono">
+    <span>© 2026 Ibrahim Guliyev</span>
+    <span>three.js · board modeled in Blender by a Python script · <a href="https://github.com/ighouliyev/portfolio" target="_blank" rel="noopener">source</a></span>
+  </footer>
 
-    <footer style="text-align: center; padding: 2rem; opacity: 0.6; font-size: 0.9rem;">
-        <p>&copy; 2025 Ibrahim Guliyev. Built with 💜 & Code.</p>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script>
-        // Init Icons
-        feather.replace();
-
-        // Theme Handling
-        function toggleTheme() {
-            const html = document.documentElement;
-            const current = html.getAttribute('data-theme') || 'dark';
-            const next = current === 'dark' ? 'light' : 'dark';
-
-            applyTheme(next);
-        }
-
-        function applyTheme(theme) {
-            const html = document.documentElement;
-            html.setAttribute('data-theme', theme);
-            localStorage.setItem('theme', theme);
-
-            const iconIndex = theme === 'dark' ? 'moon' : 'sun';
-
-            const toggles = document.querySelectorAll('.theme-toggle');
-            toggles.forEach(toggle => {
-                toggle.innerHTML = `<i data-feather="${iconIndex}"></i>`;
-            });
-            feather.replace();
-        }
-
-        // Toggle Mobile Menu
-        function toggleMenu() {
-            const navLinks = document.querySelector('.nav-links');
-            navLinks.classList.toggle('active');
-
-            const btn = document.querySelector('.mobile-menu-btn');
-            const isOpen = navLinks.classList.contains('active');
-            const icon = isOpen ? 'x' : 'menu';
-            btn.innerHTML = `<i data-feather="${icon}"></i>`;
-            feather.replace();
-        }
-
-        // Initialize Theme on Load
-        (function () {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
-            applyTheme(savedTheme);
-        })();
-
-        // Smooth Scroll with Offset for Fixed Nav
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            if (anchor.getAttribute('href') === '#') return;
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const headerOffset = 80;
-                    const elementPosition = target.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: "smooth"
-                    });
-                }
-            });
-        });
-
-        // --- SCROLL ANIMATIONS (Intersection Observer) ---
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
-
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.reveal, .section-title').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
-
 </html>
